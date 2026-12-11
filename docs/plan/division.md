@@ -79,13 +79,21 @@ python3 --version
 
 ## STEP 1. 나눗셈 함수 PR + revert 실습 📸 (⏳ 📢 진행 공지에 "2단계 시작"이 올라오면)
 
-### 1-1. 이슈 만들기
-**Issues → New issue** → 제목 `[Division] 나눗셈 함수 divide 추가` → **Submit new issue** → 번호 확인
+### 1-1. 이슈 2개 만들기 (⏳ 손희진이 📢 진행 공지에 "이슈 만들었습니다" 코멘트를 달면)
+> 이슈 번호를 미리 정해 두었기 때문에 **반드시 순서대로** 만듭니다: 이경희(#13, #14) → 함선우(#15, #16) → 손희진(#17, #18) → 우광택(#19, #20)
+
+1. **Issues → New issue** → 제목 `[Division] 나눗셈 함수 divide 추가` → **Submit new issue**
+   → 주소창 끝 숫자가 **19** 인지 확인 (`.../issues/19`)
+2. 다시 **New issue** → 제목 `[Division] 계산기에 / 연결` → **Submit new issue**
+   → 주소창 끝 숫자가 **20** 인지 확인 (3단계 연결 PR에서 사용)
+3. **📢 진행 공지**에 코멘트: `이슈 #19, #20 만들었습니다. 이슈 만들기 끝! 모두 PR 진행해 주세요.`
+
+> ⚠️ 번호가 다르면 아래 명령어의 `export N=`와 PR 본문의 `Closes #`에 **실제 번호**를 쓰고, 📢 진행 공지에 "제 이슈 번호가 #○○로 바뀌었습니다"라고 알립니다.
 
 ### 1-2. 브랜치 만들고 함수 파일 만들기 → push
 ```bash
 cd ~/codyssey_b2_2
-export N=13        # ← 내 이슈 번호로 바꾸기
+export N=19        # ← 함수 이슈 번호
 git switch main
 git pull
 git switch -c feature/division-function
@@ -102,10 +110,12 @@ git push -u origin feature/division-function
 `2.5`가 나오면 OK
 
 ### 1-3. PR 만들기 (**📝 A**)
+> ⏳ PR은 내가 📢 진행 공지에 "이슈 만들기 끝" 코멘트를 단 **뒤에** 만듭니다 (이슈 번호 순서 보호). push까지는 먼저 해도 됩니다.
+
 - 제목: `feat: 나눗셈 함수 divide 추가`
-- 본문 (`#13`은 내 이슈 번호로):
+- 본문:
 ```
-Closes #13
+Closes #19
 
 ## What
 - src/division_utils.py에 divide 함수 추가, revert 실습 기록
@@ -130,7 +140,7 @@ git push
 ### 1-5. 🔧 revert 실습 ② — 되돌리기 (⏳ 이열형이 "git revert로 되돌려 주세요" 코멘트를 달면)
 ```bash
 cd ~/codyssey_b2_2
-export N=13        # ← 1-2와 같은 번호
+export N=19        # ← 함수 이슈 번호
 git switch feature/division-function
 echo "===== revert 전 =====" && git log --oneline -2 && python3 -c "from src.division_utils import divide; print('divide(10, 4) =', divide(10, 4))"
 export BEFORE="$(git log --oneline -2)"
@@ -193,10 +203,10 @@ git log --oneline -3
 
 ## STEP 3. 계산기 연결 PR 올리기 (⏳ 📢 진행 공지에 "3단계 시작"이 올라오면 바로)
 
-이슈 `[Division] 계산기에 / 연결` 만들고 번호 확인 후:
+연결 이슈 **#20** 는 2단계에서 이미 만들었습니다. 바로 아래를 실행:
 ```bash
 cd ~/codyssey_b2_2
-export N=18        # ← 내 이슈 번호로 바꾸기 (STEP 5에서도 씀)
+export N=20        # ← 연결 이슈 번호 (STEP 5에서도 씀)
 git switch main
 git pull
 git switch -c feature/division-calculator
@@ -213,7 +223,7 @@ git push -u origin feature/division-calculator
 - 위 python 명령은 `src/calculator.py`의 "연산 등록" 줄 바로 아래에 2줄을 넣어 줍니다
 - PR (**📝 A**): 제목 `feat: 계산기에 나눗셈(/) 연결`, 본문:
 ```
-Closes #18
+Closes #20
 
 ## What
 - calculator.py에 나눗셈(/) 연산 등록
@@ -239,7 +249,7 @@ Closes #18
 ### 5-1. main을 합쳐서 충돌 만들기
 ```bash
 cd ~/codyssey_b2_2
-export N=번호      # ← STEP 3의 연결 이슈 번호
+export N=20        # ← 연결 이슈 번호
 git switch feature/division-calculator
 git fetch origin
 git merge origin/main

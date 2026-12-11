@@ -83,14 +83,21 @@ python3 --version
 
 ## STEP 2. 덧셈 함수 PR + amend 실습 📸 (⏳ 📢 진행 공지에 "2단계 시작"이 올라오면)
 
-### 2-1. 이슈 만들기
-**Issues → New issue** → 제목 `[Addition] 덧셈 함수 add 추가` → **Submit new issue**
-→ 주소창 끝 숫자가 이슈 번호 (예: `.../issues/10` → 10)
+### 2-1. 이슈 2개 만들기 (⏳ 📢 진행 공지에 "2단계 시작"이 올라오면 바로)
+> 이슈 번호를 미리 정해 두었기 때문에 **반드시 순서대로** 만듭니다: 이경희(#13, #14) → 함선우(#15, #16) → 손희진(#17, #18) → 우광택(#19, #20)
+
+1. **Issues → New issue** → 제목 `[Addition] 덧셈 함수 add 추가` → **Submit new issue**
+   → 주소창 끝 숫자가 **13** 인지 확인 (`.../issues/13`)
+2. 다시 **New issue** → 제목 `[Addition] 계산기에 + 연결` → **Submit new issue**
+   → 주소창 끝 숫자가 **14** 인지 확인 (3단계 연결 PR에서 사용)
+3. **📢 진행 공지**에 코멘트: `이슈 #13, #14 만들었습니다. 함선우님 차례입니다.`
+
+> ⚠️ 번호가 다르면 아래 명령어의 `export N=`와 PR 본문의 `Closes #`에 **실제 번호**를 쓰고, 📢 진행 공지에 "제 이슈 번호가 #○○로 바뀌었습니다"라고 알립니다.
 
 ### 2-2. 브랜치 만들고 함수 파일 만들기
 ```bash
 cd ~/codyssey_b2_2
-export N=10        # ← 내 이슈 번호로 바꾸기
+export N=13        # ← 함수 이슈 번호
 git switch main
 git pull
 git switch -c feature/addition-function
@@ -141,10 +148,12 @@ git push -u origin feature/addition-function
 ```
 
 ### 2-5. PR 만들기 (**📝 A**)
+> ⏳ PR은 우광택이 📢 진행 공지에 "이슈 만들기 끝" 코멘트를 단 **뒤에** 만듭니다 (이슈 번호 순서 보호). push까지는 먼저 해도 됩니다.
+
 - 제목: `feat: 덧셈 함수 add 추가`
-- 본문 (`#10`은 내 이슈 번호로):
+- 본문:
 ```
-Closes #10
+Closes #13
 
 ## What
 - src/addition_utils.py에 add 함수 추가, amend 실습 기록
@@ -157,7 +166,7 @@ Closes #10
 ### 2-6. 리뷰 반영 (⏳ 함선우가 "소수 예시도 넣어 주세요" 코멘트를 달면)
 ```bash
 cd ~/codyssey_b2_2
-export N=10        # ← 2-2와 같은 번호
+export N=13        # ← 함수 이슈 번호
 git switch feature/addition-function
 cat > src/addition_utils.py << 'EOF'
 def add(a, b):
@@ -174,10 +183,10 @@ git log --oneline -1
 
 > 나는 머지 **1번째**라 충돌이 없습니다.
 
-이슈 `[Addition] 계산기에 + 연결` 만들고 번호 확인 후:
+연결 이슈 **#14** 는 2단계에서 이미 만들었습니다. 바로 아래를 실행:
 ```bash
 cd ~/codyssey_b2_2
-export N=15        # ← 내 이슈 번호로 바꾸기
+export N=14        # ← 연결 이슈 번호
 git switch main
 git pull
 git switch -c feature/addition-calculator
@@ -195,7 +204,7 @@ git push -u origin feature/addition-calculator
 - 위 python 명령은 `src/calculator.py`의 "연산 등록" 줄 바로 아래에 2줄을 넣어 줍니다. 계산 결과 `5.0`이 나오면 OK
 - PR (**📝 A**): 제목 `feat: 계산기에 덧셈(+) 연결`, 본문:
 ```
-Closes #15
+Closes #14
 
 ## What
 - calculator.py에 덧셈(+) 연산 등록

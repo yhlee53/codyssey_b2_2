@@ -79,13 +79,21 @@ python3 --version
 
 ## STEP 1. 곱셈 함수 PR + stash 실습 📸 (⏳ 📢 진행 공지에 "2단계 시작"이 올라오면)
 
-### 1-1. 이슈 만들기
-**Issues → New issue** → 제목 `[Multiplication] 곱셈 함수 multiply 추가` → **Submit new issue** → 번호 확인
+### 1-1. 이슈 2개 만들기 (⏳ 함선우가 📢 진행 공지에 "이슈 만들었습니다" 코멘트를 달면)
+> 이슈 번호를 미리 정해 두었기 때문에 **반드시 순서대로** 만듭니다: 이경희(#13, #14) → 함선우(#15, #16) → 손희진(#17, #18) → 우광택(#19, #20)
+
+1. **Issues → New issue** → 제목 `[Multiplication] 곱셈 함수 multiply 추가` → **Submit new issue**
+   → 주소창 끝 숫자가 **17** 인지 확인 (`.../issues/17`)
+2. 다시 **New issue** → 제목 `[Multiplication] 계산기에 * 연결` → **Submit new issue**
+   → 주소창 끝 숫자가 **18** 인지 확인 (3단계 연결 PR에서 사용)
+3. **📢 진행 공지**에 코멘트: `이슈 #17, #18 만들었습니다. 우광택님 차례입니다.`
+
+> ⚠️ 번호가 다르면 아래 명령어의 `export N=`와 PR 본문의 `Closes #`에 **실제 번호**를 쓰고, 📢 진행 공지에 "제 이슈 번호가 #○○로 바뀌었습니다"라고 알립니다.
 
 ### 1-2. 브랜치 만들고 함수 파일 만들기 (아직 커밋하지 않음)
 ```bash
 cd ~/codyssey_b2_2
-export N=12        # ← 내 이슈 번호로 바꾸기
+export N=17        # ← 함수 이슈 번호
 git switch main
 git pull
 git switch -c feature/multiplication-function
@@ -153,10 +161,12 @@ git push -u origin feature/multiplication-function
 ````
 
 ### 1-5. PR 만들기 (**📝 A**)
+> ⏳ PR은 우광택이 📢 진행 공지에 "이슈 만들기 끝" 코멘트를 단 **뒤에** 만듭니다 (이슈 번호 순서 보호). push까지는 먼저 해도 됩니다.
+
 - 제목: `feat: 곱셈 함수 multiply 추가`
-- 본문 (`#12`는 내 이슈 번호로):
+- 본문:
 ```
-Closes #12
+Closes #17
 
 ## What
 - src/multiplication_utils.py에 multiply 함수 추가, stash 실습 기록
@@ -169,7 +179,7 @@ Closes #12
 ### 1-6. 리뷰 반영 (⏳ 우광택이 "0을 곱하는 예시도 넣어 주세요" 코멘트를 달면)
 ```bash
 cd ~/codyssey_b2_2
-export N=12        # ← 1-2와 같은 번호
+export N=17        # ← 함수 이슈 번호
 git switch feature/multiplication-function
 cat > src/multiplication_utils.py << 'EOF'
 def multiply(a, b):
@@ -192,10 +202,10 @@ git log --oneline -1
 
 ## STEP 3. 계산기 연결 PR 올리기 (⏳ 📢 진행 공지에 "3단계 시작"이 올라오면 바로)
 
-이슈 `[Multiplication] 계산기에 * 연결` 만들고 번호 확인 후:
+연결 이슈 **#18** 는 2단계에서 이미 만들었습니다. 바로 아래를 실행:
 ```bash
 cd ~/codyssey_b2_2
-export N=17        # ← 내 이슈 번호로 바꾸기 (STEP 5에서도 씀)
+export N=18        # ← 연결 이슈 번호 (STEP 5에서도 씀)
 git switch main
 git pull
 git switch -c feature/multiplication-calculator
@@ -212,7 +222,7 @@ git push -u origin feature/multiplication-calculator
 - 위 python 명령은 `src/calculator.py`의 "연산 등록" 줄 바로 아래에 2줄을 넣어 줍니다
 - PR (**📝 A**): 제목 `feat: 계산기에 곱셈(*) 연결`, 본문:
 ```
-Closes #17
+Closes #18
 
 ## What
 - calculator.py에 곱셈(*) 연산 등록
@@ -238,7 +248,7 @@ Closes #17
 ### 5-1. main을 합쳐서 충돌 만들기
 ```bash
 cd ~/codyssey_b2_2
-export N=번호      # ← STEP 3의 연결 이슈 번호
+export N=18        # ← 연결 이슈 번호
 git switch feature/multiplication-calculator
 git fetch origin
 git merge origin/main

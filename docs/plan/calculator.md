@@ -118,21 +118,27 @@ mv "$(ls -t ~/Desktop/*.png | head -1)" docs/images/branch-protection.png
 진행 상황은 이 이슈에 코멘트로 공지합니다.
 오른쪽 Notifications의 Subscribe를 눌러 주세요. 공지를 읽으면 👍 눌러 주세요.
 ```
-4. **Submit new issue** 클릭
+4. **Submit new issue** 클릭 → 주소창 끝 숫자가 **9** 인지 확인 (`.../issues/9`)
 5. 이슈 화면 오른쪽 아래 **Pin issue** 클릭 → Issues 목록 맨 위에 고정됨
 
 > 앞으로 공지는: **Issues** → 맨 위 **📢 진행 공지** → 맨 아래 **Add a comment** 칸에 작성 → **Comment**
 
 ## STEP 4. 준비 PR 올리기 → 리뷰 반영 → 머지
 
-### 4-1. 이슈 만들기
-**Issues → New issue** → 제목 `[Calculator] 계산기 뼈대와 협업 문서 틀 만들기` → **Submit new issue**
-→ 주소창 끝 숫자가 이슈 번호입니다 (예: `.../issues/9` → 9)
+### 4-1. 이슈 2개 미리 만들기
+> 이슈 번호를 팀 전체가 미리 정해 두었습니다. **이열형이 STEP 4-4(준비 PR)까지 끝낼 때까지 팀원은 이슈·PR을 만들지 않습니다.**
+
+1. **Issues → New issue** → 제목 `[Calculator] 계산기 뼈대와 협업 문서 틀 만들기` → **Submit new issue**
+   → 주소창 끝 숫자가 **10** 인지 확인
+2. 다시 **New issue** → 제목 `[Docs] 제출 인덱스와 git log 정리` → **Submit new issue**
+   → 주소창 끝 숫자가 **11** 인지 확인 (STEP 9에서 사용)
+
+> ⚠️ 번호가 다르면 아래 명령어와 PR 본문에 실제 번호를 쓰고, 📢 진행 공지에 알립니다.
 
 ### 4-2. 브랜치 만들고 파일 만들기 (아래 블록을 통째로 복사해서 붙여넣기)
 ```bash
 cd ~/codyssey_b2_2
-export N=9        # ← 4-1에서 확인한 이슈 번호로 바꾸기
+export N=10        # ← 준비 이슈 번호
 git switch main
 git pull
 git switch -c feature/calculator-setup
@@ -271,9 +277,9 @@ git push -u origin feature/calculator-setup
 ### 4-4. PR 만들기 (웹)
 1. 저장소에 노란 줄 **Compare & pull request** 클릭 (안 보이면 Pull requests → New pull request → compare를 `feature/calculator-setup`)
 2. 제목: `feat: 계산기 뼈대와 협업 문서 틀 추가`
-3. 본문 (`#9`는 내 이슈 번호로):
+3. 본문:
 ```
-Closes #9
+Closes #10
 
 ## What
 - src/calculator.py 뼈대, CONTRIBUTING / 기록 문서 틀, .gitignore, main 보호 설정 캡처
@@ -282,7 +288,7 @@ Closes #9
 ## How
 - python3 -m src.calculator 실행 시 숫자 입력을 받으면 정상 (연산 등록 전이라 계산은 아직 안 됨)
 ```
-4. 오른쪽 **Reviewers** ⚙️ → **이경희** 선택 → **Create pull request**
+4. 오른쪽 **Reviewers** ⚙️ → **이경희** 선택 → **Create pull request** → 이 PR이 **#12** 가 됩니다
 
 ### 4-5. 리뷰 반영 (⏳ 이경희가 "커밋 타입에 test: 추가" 코멘트를 달면)
 ```bash
@@ -307,7 +313,11 @@ git log --oneline -1
 **Issues → 📢 진행 공지 → Add a comment**:
 ```
 준비 PR 머지 완료! 2단계 시작해 주세요.
-각자 문서의 "함수 PR" STEP을 진행하면 됩니다. (먼저 git switch main && git pull)
+1) 먼저 이슈를 순서대로 만들어 주세요 (번호가 미리 정해져 있습니다)
+   이경희(#13, #14) → 함선우(#15, #16) → 손희진(#17, #18) → 우광택(#19, #20)
+   앞 사람이 이 이슈에 "이슈 만들었습니다" 코멘트를 달면 다음 사람 차례입니다.
+2) PR은 우광택님의 "이슈 만들기 끝" 코멘트 뒤에 올려 주세요.
+각자 문서의 2단계 STEP을 따라 하면 됩니다.
 ```
 → **Comment**
 
@@ -369,10 +379,10 @@ git switch main
 **📢 진행 공지**에: `계산기 완성! 제출 정리 PR을 올립니다. 이경희님 리뷰 부탁드립니다.`
 
 ### 9-2. 이슈 · 브랜치 · git log 증거
-이슈 `[Docs] 제출 인덱스와 git log 정리` 만들고 번호 확인
+제출 이슈 **#11** 은 STEP 4-1에서 이미 만들었습니다. 바로 아래를 실행:
 ```bash
 cd ~/codyssey_b2_2
-export N=20       # ← 이슈 번호로 바꾸기
+export N=11        # ← 제출 이슈 번호
 git switch main
 git pull
 git switch -c feature/calculator-submission
@@ -394,11 +404,11 @@ cat > SUBMISSION.md << 'EOF'
 ## Member PRs
 | 이름 | 담당 | 만든 이슈 | 만든 PR | 리뷰한 PR | Git 실습 |
 |---|---|---|---|---|---|
-| 이열형 | 계산기·팀장 | #준비 #제출 | #준비 #제출 | #나눗셈함수 #나눗셈연결 | [revert 확인](docs/troubleshooting-log.md#ts-revert) |
-| 이경희 | 덧셈 | #함수 #연결 | #함수 #연결 | #준비 #제출 | [amend](docs/troubleshooting-log.md#ts-amend) |
-| 함선우 | 뺄셈 | #함수 #연결 | #함수 #연결 | #덧셈함수 #덧셈연결 | [reset](docs/troubleshooting-log.md#ts-reset), [충돌 #1](docs/conflict-resolution.md#conflict-1) |
-| 손희진 | 곱셈 | #함수 #연결 | #함수 #연결 | #뺄셈함수 #뺄셈연결 | [stash](docs/troubleshooting-log.md#ts-stash), [충돌 #2](docs/conflict-resolution.md#conflict-2) |
-| 우광택 | 나눗셈 | #함수 #연결 | #함수 #연결 | #곱셈함수 #곱셈연결 | [revert](docs/troubleshooting-log.md#ts-revert), [충돌 #3](docs/conflict-resolution.md#conflict-3) |
+| 이열형 | 계산기·팀장 | #9 #10 #11 | #준비 #제출 | #나눗셈함수 #나눗셈연결 | [revert 확인](docs/troubleshooting-log.md#ts-revert) |
+| 이경희 | 덧셈 | #13 #14 | #함수 #연결 | #준비 #제출 | [amend](docs/troubleshooting-log.md#ts-amend) |
+| 함선우 | 뺄셈 | #15 #16 | #함수 #연결 | #덧셈함수 #덧셈연결 | [reset](docs/troubleshooting-log.md#ts-reset), [충돌 #1](docs/conflict-resolution.md#conflict-1) |
+| 손희진 | 곱셈 | #17 #18 | #함수 #연결 | #뺄셈함수 #뺄셈연결 | [stash](docs/troubleshooting-log.md#ts-stash), [충돌 #2](docs/conflict-resolution.md#conflict-2) |
+| 우광택 | 나눗셈 | #19 #20 | #함수 #연결 | #곱셈함수 #곱셈연결 | [revert](docs/troubleshooting-log.md#ts-revert), [충돌 #3](docs/conflict-resolution.md#conflict-3) |
 
 ## Key Docs
 - [CONTRIBUTING](docs/CONTRIBUTING.md) · [충돌 기록](docs/conflict-resolution.md) · [트러블슈팅](docs/troubleshooting-log.md)
@@ -416,7 +426,7 @@ EOF
 open -e SUBMISSION.md        # Mac (텍스트 편집기)
 # notepad SUBMISSION.md      # Windows
 ```
-3. `#준비`, `#함수`, `#연결`, `#덧셈함수` 같은 자리를 실제 번호(`#12`)로 바꾸고, `(팀명)`을 채우고 저장
+3. "만든 이슈" 칸은 미리 채워져 있습니다. "만든 PR"·"리뷰한 PR" 칸의 `#준비`, `#함수`, `#연결`, `#덧셈함수` 같은 자리를 실제 PR 번호(`#21` 등)로 바꾸고, `(팀명)`을 채우고 저장
    - GitHub는 `#12`를 자동으로 그 PR 링크로 바꿔 줍니다
 
 ### 9-5. 커밋 · PR · 머지
@@ -425,7 +435,7 @@ git add SUBMISSION.md docs/git-log.txt
 git commit -m "docs: SUBMISSION 인덱스와 git log 증빙 추가 (#$N)"
 git push -u origin feature/calculator-submission
 ```
-PR 만들기(본문 `Closes #20`, What/Why/How) → 리뷰어 **이경희** → 이경희 코멘트 반영 → 승인 → **🔀 A** 머지
+PR 만들기(본문 `Closes #11`, What/Why/How) → 리뷰어 **이경희** → 이경희 코멘트 반영 → 승인 → **🔀 A** 머지
 
 ### 9-6. 제출 🎉
 **📢 진행 공지**에 `최종 머지 완료. 저장소 URL로 제출합니다!` → 저장소 URL `https://github.com/yhlee53/codyssey_b2_2` 제출
