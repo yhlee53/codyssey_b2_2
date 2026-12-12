@@ -4,7 +4,7 @@
 - GitHub ID: bal
 - 역할: 개발 / 유닛 테스트
 - 기여 예정 항목:
-  - `src/bal_utils.py`에 수학/검증 유틸 추가
+  - `src/subtraction_utils.py` 뺄셈 함수
   - PR 생성 및 코드 리뷰 참여
 
 ## 간단 소개

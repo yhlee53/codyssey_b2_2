@@ -4,7 +4,7 @@
 - GitHub ID: yhlee
 - 역할: 개발 리드 / PR 관리
 - 기여 예정 항목:
-  - `src/main.py`에 핵심 유틸 작성
+  - `src/calculator.py` 계산기 본체 작성, 팀장(PR 머지)
   - `SUBMISSION.md`와 PR 인덱스 정리
 
 ## 간단 소개
