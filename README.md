@@ -8,15 +8,15 @@ python3 -m src.calculator      # 숫자1, 연산자(+ - * /), 숫자2 입력
 
 ## 팀 & 역할
 
-| 팀원 | 담당 | 코드 | 할 일 문서 |
-|---|---|---|---|
-| 이열형 (팀장, PR 머지) | 계산기 본체 | [src/calculator.py](src/calculator.py) | [calculator.md](docs/plan/calculator.md) |
-| 이경희 | 덧셈 | [src/addition_utils.py](src/addition_utils.py) | [addition.md](docs/plan/addition.md) |
-| 함선우 | 뺄셈 | [src/subtraction_utils.py](src/subtraction_utils.py) | [subtraction.md](docs/plan/subtraction.md) |
-| 손희진 | 곱셈 | [src/multiplication_utils.py](src/multiplication_utils.py) | [multiplication.md](docs/plan/multiplication.md) |
-| 우광택 | 나눗셈 | [src/division_utils.py](src/division_utils.py) | [division.md](docs/plan/division.md) |
+| 팀원 | 담당 | 코드 |
+|---|---|---|
+| 이열형 (팀장, PR 머지) | 계산기 본체 | [src/calculator.py](src/calculator.py) |
+| 이경희 | 덧셈 | [src/addition_utils.py](src/addition_utils.py) |
+| 함선우 | 뺄셈 | [src/subtraction_utils.py](src/subtraction_utils.py) |
+| 손희진 | 곱셈 | [src/multiplication_utils.py](src/multiplication_utils.py) |
+| 우광택 | 나눗셈 | [src/division_utils.py](src/division_utils.py) |
 
-진행 순서와 리뷰 배정: [docs/plan/README.md](docs/plan/README.md)
+👉 **할 일은 [docs/PLAN.md](docs/PLAN.md) 하나만 보고 위에서부터 순서대로 진행합니다.**
 
 ## 📎 증빙 바로가기
 
