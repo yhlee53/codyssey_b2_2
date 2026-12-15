@@ -5,7 +5,7 @@
 | git commit --amend | 이경희 | [보기](#ts-amend) |
 | git reset --soft HEAD~1 | 함선우 | [보기](#ts-reset) |
 | git stash / stash pop | 손희진 | [보기](#ts-stash) |
-| git revert | 우광택(실행), 이열형(발견·확인) | [보기](#ts-revert) |
+| git revert | 우광택(실행), 이열형(PR 승인·머지) | [보기](#ts-revert) |
 
 <a id="ts-amend"></a>
 ## 1. git commit --amend — 이경희
@@ -23,7 +23,7 @@
 
 - 참여자: 함선우
 - 상황: `git add .`로 개인 메모(memo.txt)까지 커밋함 (push 전)
-- 명령: `git reset --soft HEAD~1` → `git restore --staged memo.txt` → 다시 커밋
+- 명령: `git reset --soft HEAD~1` → `git restore --staged memo.txt` → `rm memo.txt` → 다시 커밋
 - 결과 (reset 전):
 
 ```txt
@@ -71,7 +71,7 @@ stash@{0}: WIP on feature/multiplication-function: bdda41f Merge pull request #1
 <a id="ts-revert"></a>
 ## 4. git revert — 우광택, 이열형
 
-- 참여자: 우광택(실행), 이열형(리뷰에서 잘못된 커밋 발견, revert 요청 및 결과 확인)
+- 참여자: 우광택(잘못된 커밋 push, revert 실행), 이열형([PR #25](https://github.com/yhlee53/codyssey_b2_2/pull/25) 승인, revert 후 머지)
 - 상황: divide를 `//`(정수 나눗셈)로 바꾼 잘못된 커밋을 원격에 push함 → divide(10, 4)가 2가 됨
 - 명령: `git revert HEAD --no-edit` → `git push`
 - 결과 (revert 전):
