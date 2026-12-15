@@ -16,6 +16,8 @@
 
 ## Key Docs
 - [CONTRIBUTING](docs/CONTRIBUTING.md) · [충돌 기록](docs/conflict-resolution.md) · [트러블슈팅](docs/troubleshooting-log.md)
+- [rebase 히스토리 정리](docs/rebase-history.md)
+- [CODEOWNERS](.github/CODEOWNERS)
 
 ## Evidence
 - git log: [docs/git-log.txt](docs/git-log.txt)
@@ -31,6 +33,8 @@
 | 충돌 해결 기록 | 3건 | PASS | [conflict-resolution.md](docs/conflict-resolution.md) |
 | 트러블슈팅 기록 | 4건 | PASS | [troubleshooting-log.md](docs/troubleshooting-log.md) |
 | PR 템플릿 | 1개 | PASS | [.github/pull_request_template.md](.github/pull_request_template.md) |
+| 히스토리 정리 보너스 | 1건 | PASS | [rebase-history.md](docs/rebase-history.md) |
+| CODEOWNERS 보너스 | 1개 | PASS | [.github/CODEOWNERS](.github/CODEOWNERS) |
 
 ## 팀원별 제출 확인
 아래 체크는 저장소 담당자가 각자 링크와 기록을 다시 확인한 뒤 체크한다. 확인하지 않은 항목을 완료로 표시하지 않는다.

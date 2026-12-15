@@ -117,3 +117,10 @@ GitHub Flow를 선택한 이유:
 - [충돌 해결 기록](conflict-resolution.md)
 - [트러블슈팅 기록](troubleshooting-log.md)
 - [할 일 계획](PLAN.md)
+- 히스토리 정리 실습과 정리 전후 비교는 [rebase-history.md](rebase-history.md)에 기록한다.
+- 공유 브랜치의 커밋을 정리할 때는 rebase 대신 revert 또는 별도 수정 PR을 사용한다.
+
+## CODEOWNERS 자동 리뷰
+- [.github/CODEOWNERS](../.github/CODEOWNERS)는 변경된 파일 경유로 책임 리뷰어를 자동 지정한다.
+- 기본 담당자는 팀장 이열형이며, 연산별 파일은 해당 연산 담당자에게 지정한다.
+- 문서 변경은 팀장과 관련 실습 담당자에게 리뷰 요청이 갈 수 있으며, 제안된 담당자는 실제 리뷰어 지정으로 대체될 수 있다.

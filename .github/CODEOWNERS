@@ -1,0 +1,19 @@
+# 기본 책임자: 저장소 관리자
+* @yhlee53
+
+# 계산기 본체와 협업 문서
+/src/calculator.py @yhlee53
+/docs/ @yhlee53 @aha645
+/SUBMISSION.md @yhlee53
+/README.md @yhlee53
+/.github/ @yhlee53
+
+# 연산별 코드 책임자
+/src/addition_utils.py @aha645
+/src/subtraction_utils.py @balsamncedar
+/src/multiplication_utils.py @jin1732
+/src/division_utils.py @yerihanview
+
+# 충돌·실수 복구 기록
+/docs/conflict-resolution.md @yhlee53 @balsamncedar @jin1732 @yerihanview
+/docs/troubleshooting-log.md @aha645 @balsamncedar @jin1732 @yerihanview
