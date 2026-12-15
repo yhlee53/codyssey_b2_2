@@ -31,3 +31,8 @@ python3 -m src.calculator      # 숫자1, 연산자(+ - * /), 숫자2 입력
 | 충돌 #2 (뺄셈 ↔ 곱셈) | 손희진 | [기록](docs/conflict-resolution.md#conflict-2) |
 | 충돌 #3 (곱셈 ↔ 나눗셈) | 우광택 | [기록](docs/conflict-resolution.md#conflict-3) |
 | git log 히스토리 | 이열형 | [git-log.txt](docs/git-log.txt) |
+
+## 협업 문서
+- [협업 규칙](docs/CONTRIBUTING.md) · [충돌 해결 기록](docs/conflict-resolution.md) · [트러블슈팅 기록](docs/troubleshooting-log.md) · [제출 인덱스](SUBMISSION.md)
+- 저장소 권한과 핫픽스·rebase 안전 수칙은 [CONTRIBUTING.md](docs/CONTRIBUTING.md)에 있다.
+- PR 생성 시 [.github/pull_request_template.md](.github/pull_request_template.md)를 사용한다.
