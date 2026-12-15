@@ -1,0 +1,88 @@
+*   70198b4 Merge pull request #30 from yhlee53/feature/division-calculator
+|\  
+| * 2e40c91 docs: 충돌 3번 해결 기록 (#23)
+| *   67bf327 Merge remote-tracking branch 'origin/main' into feature/division-calculator
+| |\  
+| |/  
+|/|   
+* |   94259e9 Merge pull request #31 from yhlee53/feature/multiplication-calculator
+|\ \  
+| * | 9f5728c docs: 충돌 2번 해결 기록 (#21)
+| * |   a99a4b3 Merge remote-tracking branch 'origin/main' into feature/multiplication-calculator
+| |\ \  
+| |/ /  
+|/| |   
+* | |   7af876f Merge pull request #32 from yhlee53/feature/subtraction-calculator
+|\ \ \  
+| * | | 06eb433 docs: 충돌 1번 해결 기록 (#19)
+| * | |   ddd41ca Merge remote-tracking branch 'origin/main' into feature/subtraction-calculator
+| |\ \ \  
+| |/ / /  
+|/| | |   
+* | | |   ca58a59 Merge pull request #29 from yhlee53/feature/addition-calculator
+|\ \ \ \  
+| * | | | 0a5710f feat: 계산기에 덧셈(+) 연결 (#17)
+|/ / / /  
+| * / / 5fa311d feat: 계산기에 뺄셈(-) 연결 (#19)
+|/ / /  
+| * / e243dfa feat: 계산기에 곱셈(*) 연결 (#21)
+|/ /  
+| * 8b88c37 feat: 계산기에 나눗셈(/) 연결 (#23)
+|/  
+*   624ae82 Merge pull request #25 from yhlee53/feature/division-function
+|\  
+| * f1cffd4 docs: revert 실습 기록 (#22)
+| * e29b879 Revert "refactor: divide를 정수 나눗셈으로 변경 (#22)"
+| * 8b3647f refactor: divide를 정수 나눗셈으로 변경 (#22)
+| * e497964 feat: 나눗셈 함수 divide 추가 (#22)
+* |   761ac21 Merge pull request #27 from yhlee53/feature/multiplication-function
+|\ \  
+| * | 4f7f496 docs: multiply 예시에 0 곱하기 추가 (리뷰 반영) (#20)
+| * | 19b1c8b feat: 곱셈 함수 multiply 추가 및 stash 실습 기록 (#20)
+| |/  
+* |   1544f29 Merge pull request #28 from yhlee53/feature/subtraction-function
+|\ \  
+| * | 12502bb docs: subtract 예시에 음수 결과 추가 (리뷰 반영) (#17)
+| * | a61a75c docs: reset --soft 실습 기록 (#18)
+| * | 2830955 feat: 뺄셈 함수 substract 추가 (2)
+| |/  
+* |   b2238ce Merge pull request #26 from yhlee53/feature/addition-function
+|\ \  
+| |/  
+|/|   
+| * aa68f23 docs: add 예시에 소수 추가 (리뷰 반영) (#16)
+| * ecad3e5 docs: commit --amend 실습 기록 (#16)
+| * 3c7c955 feat: 덧셈 함수 add 추가 (#16)
+|/  
+*   bdda41f Merge pull request #15 from yhlee53/feature/calculator-setup
+|\  
+| * a5b9c6a docs: 커밋 타입에 test 추가 (리뷰 반영) (#13)
+| * 6122970 feat: 계산기 뼈대와 협업 문서 틀 추가 (#13)
+|/  
+| * e894519 docs: 프로젝트 협업 규칙 추가
+|/  
+*   30a6a6a Merge pull request #10 from yhlee53/feature/calculator-todo
+|\  
+| * 8e79b94 docs: 할 일 문서를 docs/PLAN.md 하나로 정리
+|/  
+*   84da984 Merge pull request #9 from yhlee53/feature/calculator-plan
+|\  
+| * 7d106cc docs: 이슈 번호를 미리 정하고 이슈를 순서대로 만들도록 계획 문서 수정
+| * 8f9eb54 docs: 팀원별 할 일 문서 추가 및 예전 파일 정리
+|/  
+*   e830800 Merge pull request #6 from yhlee53/yhlee
+|\  
+| * dd93bcc %를 /로 수정합니다.
+* |   0601f5d Merge pull request #5 from yhlee53/feature/subtraction
+|\ \  
+| |/  
+|/|   
+| * 08086a9 docs: 뺄셈 예시 결과 수정
+|/  
+*   15a6838 Merge pull request #3 from yhlee53/son_Multiplication(곱셈)
+|\  
+| * 119562f feat: add multiplication function
+* | db28915 feat: 담당, 브랜치, 규칙정의
+|/  
+* 31680de first commit
+* f16a07e Initial commit
