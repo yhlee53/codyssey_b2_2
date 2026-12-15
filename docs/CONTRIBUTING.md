@@ -14,7 +14,7 @@ GitHub Flow를 선택한 이유:
 - 연산: addition, subtraction, multiplication, division, calculator
 
 ## 커밋 메시지
-- `feat:` 기능 추가 / `fix:` 버그 수정 / `docs:` 문서 / `refactor:` 구조 개선
+- `feat:` 기능 추가 / `fix:` 버그 수정 / `docs:` 문서 / `refactor:` 구조 개선 / `test:` 테스트
 - 예) `feat: 덧셈 함수 add 추가 (#15)`
 - 금지: `update`, `fix`, `temp`, `wip`, `final`, `수정` 처럼 무엇을 왜 바꿨는지 모르는 메시지
 
