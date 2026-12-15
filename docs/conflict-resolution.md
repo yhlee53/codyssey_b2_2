@@ -11,7 +11,24 @@
 <a id="conflict-1"></a>
 ## 충돌 #1 — 함선우
 
-(함선우 작성 예정)
+- 해결: 함선우 / 상대: 이경희
+- 상황: `src/calculator.py`의 "연산 등록" 줄 바로 아래에 나는 뺄셈(-), main에는 덧셈(+) 등록이 먼저 들어가 **같은 위치**를 서로 다르게 수정 → 충돌
+- 충돌 내용:
+
+```txt
+<<<<<<< HEAD
+from src.subtraction_utils import subtract
+OPERATIONS['-'] = subtract
+=======
+from src.addition_utils import add
+OPERATIONS['+'] = add
+>>>>>>> origin/main
+```
+
+- 증거: ![conflict-1](images/conflict-1.png)
+- 해결 방법: 서로 다른 연산이라 둘 다 남김. `git merge origin/main` → 충돌 표시 3줄 삭제 → 실행 확인 → `git add` → `git commit --no-edit` → `git push`
+- 결과: 계산기에서 덧셈(+), 뺄셈(-) 모두 동작
+- 배운 점: 같은 줄을 여러 명이 고칠 때는 머지 순서를 정하고, 뒤 순서 사람이 최신 main을 합쳐서 해결한다
 
 <a id="conflict-2"></a>
 ## 충돌 #2 — 손희진
