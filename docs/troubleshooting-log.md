@@ -15,7 +15,31 @@
 <a id="ts-reset"></a>
 ## 2. git reset --soft HEAD~1 — 함선우
 
-(함선우 작성 예정)
+- 참여자: 함선우
+- 상황: `git add .`로 개인 메모(memo.txt)까지 커밋함 (push 전)
+- 명령: `git reset --soft HEAD~1` → `git restore --staged memo.txt` → 다시 커밋
+- 결과 (reset 전):
+
+```txt
+c97e7cb feat: 뺄셈 함수 substract 추가 (#18)
+
+ memo.txt                 | 1 +
+ src/subtraction_utils.py | 3 +++
+ 2 files changed, 4 insertions(+)
+```
+
+- 결과 (reset 후):
+
+```txt
+2830955 feat: 뺄셈 함수 substract 추가 (2)
+
+ src/subtraction_utils.py | 3 +++
+ 1 file changed, 3 insertions(+)
+```
+
+- 증거: ![reset](images/reset.png)
+- 주의: push 후에는 reset 대신 revert를 써야 한다 (force push 금지)
+- 왜: --soft는 작업 내용을 잃지 않고 커밋만 취소한다 (--hard는 변경까지 지워져 위험)
 
 <a id="ts-stash"></a>
 ## 3. git stash / git stash pop — 손희진
