@@ -10,7 +10,13 @@
 <a id="ts-amend"></a>
 ## 1. git commit --amend — 이경희
 
-(이경희 작성 예정)
+- 참여자: 이경희
+- 상황: 덧셈 함수를 커밋하면서 메시지를 `update`로 써서 커밋 규칙을 어김 (push 전)
+- 명령: `git commit --amend -m "feat: 덧셈 함수 add 추가 (#16)"`
+- 결과: `218e77a update` → `3c7c955 feat: 덧셈 함수 add 추가 (#16)` (커밋 해시가 새로 바뀜)
+- 증거: ![amend](images/amend.png)
+- 주의: push 전에만 사용한다. push 후에 amend 하면 force push가 필요해 팀원 기록과 어긋난다
+- 왜: 가장 최근 커밋의 메시지만 틀렸을 때 가장 간단한 방법이라서
 
 <a id="ts-reset"></a>
 ## 2. git reset --soft HEAD~1 — 함선우
