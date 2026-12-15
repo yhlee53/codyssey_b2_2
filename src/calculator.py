@@ -3,6 +3,12 @@ OPERATIONS = {}
 # ---- 연산 등록: 각 담당자가 이 아래에 2줄씩 추가 ----
 from src.division_utils import divide
 OPERATIONS['/'] = divide
+from src.multiplication_utils import multiply
+OPERATIONS['*'] = multiply
+from src.subtraction_utils import subtract
+OPERATIONS['-'] = subtract
+from src.addition_utils import add
+OPERATIONS['+'] = add
 
 
 if __name__ == '__main__':
